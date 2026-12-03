@@ -6,6 +6,11 @@
 export const PSTACK_VERSION = 'v0.15.50'
 export const PSTACK_REPO_URL = 'https://github.com/cursor/plugins/tree/main/pstack'
 export const REFERENCE_REPORT_URL = 'https://johnny-zbb.github.io/inside-pstack-zh/#top'
+export const AUTHOR_NAME = '颜'
+export const AUTHOR_GITHUB_HANDLE = 'yan9651688'
+export const AUTHOR_GITHUB_URL = 'https://github.com/yan9651688'
+export const PROJECT_REPO_URL = 'https://github.com/yan9651688/deep-dive-pstack'
+export const AUTHOR_WECHAT_QR = './wechat-qr.jpg'
 
 export interface DomainMetric {
   key: string

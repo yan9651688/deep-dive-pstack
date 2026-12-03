@@ -4,10 +4,11 @@ import {
   BookOpen,
   Compass,
   Cpu,
-  ExternalLink,
   GitBranch,
+  Github,
   Layers,
   LayoutDashboard,
+  MessageCircle,
   Network,
   ShieldCheck,
   Sparkles,
@@ -15,7 +16,13 @@ import {
   X,
 } from 'lucide-react'
 import type { SectionId } from '../../types'
-import { PSTACK_REPO_URL, PSTACK_VERSION } from '../../data/pstackData'
+import {
+  AUTHOR_GITHUB_HANDLE,
+  AUTHOR_GITHUB_URL,
+  AUTHOR_NAME,
+  AUTHOR_WECHAT_QR,
+  PSTACK_VERSION,
+} from '../../data/pstackData'
 
 interface NavItem {
   id: SectionId
@@ -75,12 +82,19 @@ interface SidebarProps {
   onSelect: (id: SectionId) => void
   mobileOpen: boolean
   onCloseMobile: () => void
+  onOpenWeChat: () => void
 }
 
 /**
  * 精准对齐 Modernize React Dashboard 左侧固定 270px 侧边栏
  */
-export function Sidebar({ activeSection, onSelect, mobileOpen, onCloseMobile }: SidebarProps) {
+export function Sidebar({
+  activeSection,
+  onSelect,
+  mobileOpen,
+  onCloseMobile,
+  onOpenWeChat,
+}: SidebarProps) {
   const navContent = (
     <div className="flex flex-col h-full bg-white border-r border-[#EAEFF4]">
       {/* 品牌 Logo 区 */}
@@ -171,23 +185,56 @@ export function Sidebar({ activeSection, onSelect, mobileOpen, onCloseMobile }: 
         ))}
       </nav>
 
-      {/* 底部卡片：致敬 Modernize 底部柔和浅蓝卡片，用于快速访问源码与学习指南 */}
+      {/* 底部作者交流卡片：致敬 Modernize 底部柔和浅蓝卡片，整合 GitHub 主页与微信二维码 */}
       <div className="p-4 shrink-0">
-        <div className="rounded-xl bg-[#ECF2FF] p-4 relative overflow-hidden">
-          <div className="text-[13.5px] font-bold text-[#2A3547]">一手源码对照学习</div>
-          <p className="text-[12px] text-[#5A6A85] mt-1 leading-relaxed">
-            全部指标与机制均核验自 <span className="font-mono text-[#5D87FF]">cursor/plugins</span>{' '}
-            最新主分支源码。
-          </p>
-          <a
-            href={PSTACK_REPO_URL}
-            target="_blank"
-            rel="noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold bg-[#5D87FF] hover:bg-[#4570EA] text-white px-3.5 py-1.5 rounded-[7px] transition-colors shadow-[0_4px_12px_rgba(93,135,255,0.28)]"
-          >
-            打开 pstack 源码
-            <ExternalLink className="w-3.5 h-3.5" />
-          </a>
+        <div className="rounded-xl bg-[#ECF2FF] p-3.5 relative overflow-hidden border border-[#5D87FF]/15">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onOpenWeChat}
+              title="点击放大微信二维码"
+              className="w-12 h-12 rounded-lg bg-white p-1 border border-[#DFE5EF] shrink-0 shadow-xs hover:scale-105 transition-transform cursor-pointer overflow-hidden"
+            >
+              <img
+                src={AUTHOR_WECHAT_QR}
+                alt={`${AUTHOR_NAME} 微信二维码`}
+                className="w-full h-full object-cover rounded"
+              />
+            </button>
+            <div className="min-w-0">
+              <div className="text-[13.5px] font-bold text-[#2A3547] truncate">
+                作者：{AUTHOR_NAME}
+              </div>
+              <a
+                href={AUTHOR_GITHUB_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="text-[11.5px] font-mono text-[#5D87FF] hover:underline block truncate"
+              >
+                @{AUTHOR_GITHUB_HANDLE}
+              </a>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-2 gap-2 mt-3">
+            <a
+              href={AUTHOR_GITHUB_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center justify-center gap-1 text-[11.5px] font-semibold bg-[#2A3547] hover:bg-[#1E293B] text-white px-2.5 py-1.5 rounded-[7px] transition-colors"
+            >
+              <Github className="w-3.5 h-3.5" />
+              GitHub
+            </a>
+            <button
+              type="button"
+              onClick={onOpenWeChat}
+              className="inline-flex items-center justify-center gap-1 text-[11.5px] font-semibold bg-[#5D87FF] hover:bg-[#4570EA] text-white px-2.5 py-1.5 rounded-[7px] transition-colors shadow-[0_4px_12px_rgba(93,135,255,0.28)] cursor-pointer"
+            >
+              <MessageCircle className="w-3.5 h-3.5" />
+              加微信
+            </button>
+          </div>
         </div>
       </div>
     </div>

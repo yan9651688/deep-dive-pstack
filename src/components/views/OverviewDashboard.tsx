@@ -4,8 +4,11 @@ import {
   Check,
   Copy,
   Cpu,
+  ExternalLink,
   GitBranch,
+  Github,
   Layers,
+  MessageCircle,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react'
@@ -17,10 +20,18 @@ import {
   EvolutionTimelineCard,
 } from '../charts/ModernizeCharts'
 import { MODEL_ROLES } from '../../data/modelsData'
-import { REFERENCE_REPORT_URL } from '../../data/pstackData'
+import {
+  AUTHOR_GITHUB_HANDLE,
+  AUTHOR_GITHUB_URL,
+  AUTHOR_NAME,
+  AUTHOR_WECHAT_QR,
+  PROJECT_REPO_URL,
+  REFERENCE_REPORT_URL,
+} from '../../data/pstackData'
 
 interface OverviewDashboardProps {
   onNavigate: (id: SectionId) => void
+  onOpenWeChat: () => void
 }
 
 const PRIORITY_BADGE_MAP = {
@@ -91,7 +102,7 @@ const QUICK_CMDS = [
 /**
  * 首页总览仪表盘 — 精准对齐 Modernize React Free Dashboard 的 8/4 + 4/8 + 4-Card 空间节奏
  */
-export function OverviewDashboard({ onNavigate }: OverviewDashboardProps) {
+export function OverviewDashboard({ onNavigate, onOpenWeChat }: OverviewDashboardProps) {
   const [cmdTab, setCmdTab] = useState<'install' | 'setup' | 'mode'>('install')
   const [copied, setCopied] = useState(false)
   const activeCmd = QUICK_CMDS.find((c) => c.key === cmdTab)!
@@ -354,6 +365,59 @@ export function OverviewDashboard({ onNavigate }: OverviewDashboardProps) {
               </button>
             )
           })}
+        </div>
+      </div>
+      {/* Row 4：作者交流与开源共建名片（GitHub 主页 + 高清微信二维码） */}
+      <div className="modernize-card p-6 bg-gradient-to-r from-white via-[#FAFBFD] to-[#ECF2FF]/55 border border-[#EAEFF4]">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="space-y-3 text-center md:text-left max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 text-[11.5px] font-bold px-2.5 py-1 rounded-full bg-[#E6FFFA] text-[#027A74]">
+              <MessageCircle className="w-3.5 h-3.5 text-[#07C160]" />
+              开源分享 · 欢迎交流 AI Coding 与工程体系
+            </div>
+            <h3 className="text-[20px] font-bold text-[#2A3547]">
+              由 {AUTHOR_NAME}（@{AUTHOR_GITHUB_HANDLE}）整理与二次开发
+            </h3>
+            <p className="text-[13.5px] text-[#5A6A85] leading-relaxed">
+              如果你也在实践多代理编排、Cursor / Antigravity / Claude Code 技能工程化、或对本学习页有改进建议，欢迎前往 GitHub 点 Star / 提 Issue，或直接扫码加微信交流。
+            </p>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-1">
+              <a
+                href={AUTHOR_GITHUB_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-[8px] bg-[#2A3547] hover:bg-[#1E293B] text-white text-[13px] font-semibold transition-colors shadow-xs"
+              >
+                <Github className="w-4 h-4" />
+                github.com/{AUTHOR_GITHUB_HANDLE}
+              </a>
+              <a
+                href={PROJECT_REPO_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[8px] bg-[#ECF2FF] hover:bg-[#dce7ff] text-[#5D87FF] text-[13px] font-semibold transition-colors"
+              >
+                本项目仓库 (deep-dive-pstack)
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
+          </div>
+
+          {/* 右侧：装裱精美的微信二维码画框（点击可放大） */}
+          <button
+            type="button"
+            onClick={onOpenWeChat}
+            className="group shrink-0 bg-white rounded-2xl p-3 border border-[#DFE5EF] shadow-[0_10px_26px_rgba(93,135,255,0.12)] hover:border-[#5D87FF]/50 hover:-translate-y-0.5 transition-all cursor-pointer flex flex-col items-center"
+          >
+            <img
+              src={AUTHOR_WECHAT_QR}
+              alt={`${AUTHOR_NAME} 的微信二维码`}
+              className="w-[148px] h-auto rounded-xl block"
+            />
+            <span className="mt-2 text-[11.5px] font-semibold text-[#5A6A85] group-hover:text-[#5D87FF] transition-colors">
+              微信扫码加好友 · 点击放大
+            </span>
+          </button>
         </div>
       </div>
     </div>
