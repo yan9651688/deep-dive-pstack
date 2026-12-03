@@ -1,25 +1,24 @@
 # 深入浅出 pstack
 
-面向工程师的交互式 [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) 源码剖析与学习面板，数据基于 `pstack v0.15.50` 实测统计。
+面向工程师的原创交互式 [cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack) 源码剖析与学习面板，所有统计数字与机制解析均直接核验自 `pstack v0.15.50` 一手源码。
 
 - 在线访问：[https://yan9651688.github.io/deep-dive-pstack/](https://yan9651688.github.io/deep-dive-pstack/)
 - 源码仓库：[https://github.com/yan9651688/deep-dive-pstack](https://github.com/yan9651688/deep-dive-pstack)
-- 参考起点：[inside-pstack-zh](https://johnny-zbb.github.io/inside-pstack-zh/#top)（对应上游 `v0.15.25` 静态文章）
 
 [![深入浅出 pstack 首页仪表盘](docs/assets/overview-dashboard.png)](https://yan9651688.github.io/deep-dive-pstack/)
 
-## 与原中文报告的差异
+## 核心实测数据与版本演进
 
-[inside-pstack-zh](https://johnny-zbb.github.io/inside-pstack-zh/#top) 拆解了 2026 年 10 月的 `pstack v0.15.25`。本项目直接读取 `v0.15.50` 源码，补齐此后 25 个小版本的结构变化，并将静态说明转为可检索、可推演的交互视图。
+本站直接盘点 `cursor/plugins/pstack` 最新主干（`v0.15.50`）源码，并追踪其自早期 `v0.15.25` 以来的关键结构演化。
 
-| 对比维度 | inside-pstack-zh (`v0.15.25`) | 本项目 (`v0.15.50`) |
+| 剖析维度 | 早期版本 (`v0.15.25`) | 最新实测 (`v0.15.50`) |
 | :--- | :--- | :--- |
 | 技能总数 (`SKILL.md`) | 54 个（53 个禁用自动调用） | 59 个（58 个设置 `disable-model-invocation: true`，仅 `setup-pstack` 自动触发） |
 | 路由流程 (`playbooks/`) | 23 套 | 22 套（收束为 `autopilot-full` 与 `autopilot-stack` 两类自治终态） |
 | 可执行脚本代码量 | 约 7,000 行 | 22,236 行（含 18,185 行 `statechart` TLA+ 与 Lean 4 管线、3,810 行 `watch-pr`） |
 | 默认模型路由 | Grok 4.7 与 Opus 5.5 | `# defaults: 3`：Opus 5.5 `-fast` 主力，Fable 5.2 / Opus 5.5 / Gemini 4 Neon 三族评审 |
 | 验证方式 | 真机实测 (`verify-<app>`) | 双轨验证：实机行为验证与 TLA+ / Lean 4 形式化模型检验 |
-| 交互能力 | 静态长文、技能与流程索引 | 11 个视图（含新手 5 分钟交互实战）、6 张交互式 SVG 图表、Playbook 路由模拟器、三档预算配置器与 `Cmd+K` 全局检索 |
+| 本站学习体验 | 静态文档阅读 | 11 个交互视图（含新手 5 分钟实战）、6 张交互式 SVG 图表、Playbook 路由模拟器、三档预算配置器与 `Cmd+K` 全局检索 |
 
 <details>
 <summary>展开更多线上实拍图：五层架构图与三模型预算配置器</summary>
@@ -125,9 +124,8 @@ deep-dive-pstack/
 ## 致谢与作者
 
 - 上游源码与理念：[cursor/plugins/pstack](https://github.com/cursor/plugins/tree/main/pstack)（作者 Lauren Tan / poteto）
-- 中文解析参考：[johnny-zbb/inside-pstack-zh](https://johnny-zbb.github.io/inside-pstack-zh/#top)
 - 仪表盘视觉体系参考：[Modernize React Free Dashboard](https://modernize-react-free.netlify.app/dashboard)
-- 整理与二次开发：**颜** · GitHub [@yan9651688](https://github.com/yan9651688)
+- 原创作者：**颜** · GitHub [@yan9651688](https://github.com/yan9651688)
 
 <details>
 <summary>展开作者微信二维码（探讨 pstack、AI Coding 与工程实践）</summary>

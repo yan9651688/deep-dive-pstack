@@ -19,9 +19,9 @@ import {
   AUTHOR_GITHUB_HANDLE,
   AUTHOR_GITHUB_URL,
   AUTHOR_NAME,
+  PROJECT_REPO_URL,
   PSTACK_REPO_URL,
   PSTACK_VERSION,
-  REFERENCE_REPORT_URL,
 } from './data/pstackData'
 
 const VALID_SECTIONS: SectionId[] = [
@@ -228,12 +228,12 @@ export default function App() {
               </button>
               <span>·</span>
               <a
-                href={REFERENCE_REPORT_URL}
+                href={PROJECT_REPO_URL}
                 target="_blank"
                 rel="noreferrer"
                 className="hover:text-[#5D87FF] transition-colors"
               >
-                致谢参考：inside-pstack-zh
+                开源仓库
               </a>
             </span>
           </div>

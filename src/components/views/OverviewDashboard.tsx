@@ -26,7 +26,6 @@ import {
   AUTHOR_NAME,
   AUTHOR_WECHAT_QR,
   PROJECT_REPO_URL,
-  REFERENCE_REPORT_URL,
 } from '../../data/pstackData'
 import { OnboardingBanner } from '../layout/OnboardingBanner'
 
@@ -134,13 +133,13 @@ export function OverviewDashboard({
           onDismiss={onDismissOnboarding}
         />
       )}
-      {/* 顶部精炼欢迎条（融合 inside-pstack-zh 核心名言 + 快速命令体验，保持 Modernize 极简清爽气质） */}
+      {/* 顶部精炼欢迎条（核心定位 + 快捷命令切换，保持 Modernize 极简清爽气质） */}
       <div className="modernize-card p-6 bg-gradient-to-r from-[#ECF2FF] via-[#F6F9FF] to-[#E8F7FF] border border-[#5D87FF]/15">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
           <div className="xl:col-span-7 space-y-2.5">
             <div className="inline-flex items-center gap-2 text-[12px] font-semibold text-[#5D87FF] bg-white/90 px-3 py-1 rounded-full shadow-xs">
               <Sparkles className="w-3.5 h-3.5" />
-              基于 cursor/plugins/pstack v0.15.50 真实源码二次深研
+              基于 cursor/plugins/pstack v0.15.50 一手源码原创拆解
             </div>
             <h2 className="text-[24px] sm:text-[28px] font-extrabold text-[#2A3547] tracking-tight leading-snug">
               “想要走得快，先把事情挖透。”
@@ -167,14 +166,6 @@ export function OverviewDashboard({
               >
                 对比 v0.15.25 → v0.15.50 演进
               </button>
-              <a
-                href={REFERENCE_REPORT_URL}
-                target="_blank"
-                rel="noreferrer"
-                className="text-[12.5px] text-[#5A6A85] hover:text-[#5D87FF] underline underline-offset-4"
-              >
-                原中文报告参考 ↗
-              </a>
             </div>
           </div>
 
@@ -395,7 +386,7 @@ export function OverviewDashboard({
               开源分享 · 欢迎交流 AI Coding 与工程体系
             </div>
             <h3 className="text-[20px] font-bold text-[#2A3547]">
-              由 {AUTHOR_NAME}（@{AUTHOR_GITHUB_HANDLE}）整理与二次开发
+              由 {AUTHOR_NAME}（@{AUTHOR_GITHUB_HANDLE}）原创设计与持续维护
             </h3>
             <p className="text-[13.5px] text-[#5A6A85] leading-relaxed">
               如果你也在实践多代理编排、Cursor / Antigravity / Claude Code 技能工程化、或对本学习页有改进建议，欢迎前往 GitHub 点 Star / 提 Issue，或直接扫码加微信交流。

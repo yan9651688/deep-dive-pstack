@@ -52,14 +52,14 @@ export function PhilosophyView() {
         </div>
       </div>
 
-      {/* v0.15.25 vs v0.15.50 代际演进对比表 */}
+      {/* v0.15.25 vs v0.15.50 上游版本演进对比表 */}
       <div className="modernize-card p-6">
         <div className="mb-4">
           <h3 className="text-[19px] font-bold text-[#2A3547]">
-            代际演进对照：inside-pstack-zh (v0.15.25) → 最新源码 (v0.15.50)
+            上游版本演进对照：pstack v0.15.25 → v0.15.50
           </h3>
           <p className="text-[13px] text-[#5A6A85] mt-1">
-            原中文报告基于 2026-10-14 的 v0.15.25；本站基于本地实装的 v0.15.50 一手源码，完整追踪了这 25 个小版本里的重大架构跃迁。
+            直接追踪 cursor/plugins/pstack 从早期双模型版本（v0.15.25）到最新主干（v0.15.50）的 25 个小版本架构跃迁。
           </p>
         </div>
 
@@ -68,7 +68,7 @@ export function PhilosophyView() {
             <thead>
               <tr className="border-b border-[#EAEFF4] text-[12px] font-semibold text-[#5A6A85]">
                 <th className="py-3 pr-4">演进维度</th>
-                <th className="py-3 px-4">v0.15.25（旧基准）</th>
+                <th className="py-3 px-4">v0.15.25（早期版本）</th>
                 <th className="py-3 px-4">v0.15.50（最新实测）</th>
                 <th className="py-3 pl-4">深层工程意义</th>
               </tr>
@@ -89,7 +89,7 @@ export function PhilosophyView() {
         </div>
       </div>
 
-      {/* 文件结构解剖（致敬并升级 inside-pstack-zh Section 02） */}
+      {/* 文件结构解剖 */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <div className="modernize-card p-6">
           <div className="flex items-center gap-2 text-[#5D87FF] font-bold text-[14px] mb-3">

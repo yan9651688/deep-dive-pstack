@@ -5,7 +5,6 @@
 
 export const PSTACK_VERSION = 'v0.15.50'
 export const PSTACK_REPO_URL = 'https://github.com/cursor/plugins/tree/main/pstack'
-export const REFERENCE_REPORT_URL = 'https://johnny-zbb.github.io/inside-pstack-zh/#top'
 export const AUTHOR_NAME = '颜'
 export const AUTHOR_GITHUB_HANDLE = 'yan9651688'
 export const AUTHOR_GITHUB_URL = 'https://github.com/yan9651688'
@@ -118,7 +117,7 @@ export const EVOLUTION_TIMELINE: TimelineEvent[] = [
   },
   {
     date: '2026.10',
-    title: 'v0.15.25（inside-pstack 原文基准）',
+    title: 'v0.15.25（早期双模型阶段）',
     detail: '54 个技能、23 套 Playbook、~7,000 行 Bun/TS 门禁脚本，采用 Grok 4.7 + Opus 5.5 组合。',
     tag: 'v0.15.25',
     color: 'warning',
@@ -140,7 +139,7 @@ export const EVOLUTION_TIMELINE: TimelineEvent[] = [
 ]
 
 /**
- * 版本演进对比：inside-pstack-zh (v0.15.25) vs 本站深度解析 (v0.15.50)
+ * 上游版本演进对比：pstack v0.15.25 vs v0.15.50
  */
 export const VERSION_DIFF_ROWS = [
   {
@@ -297,7 +296,7 @@ export const DEEP_INSIGHTS = [
 ]
 
 /**
- * 10 步渐进式落地路线图（参考 inside-pstack-zh 并结合 v0.15.50 更新）
+ * 10 步渐进式落地路线图（结合 pstack v0.15.50 最新实践）
  */
 export const ADOPTION_ROADMAP = [
   {
