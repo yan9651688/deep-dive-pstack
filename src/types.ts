@@ -1,0 +1,86 @@
+/**
+ * 深入浅出 pstack — 核心前端领域模型类型定义
+ */
+
+export type SectionId =
+  | 'overview'
+  | 'philosophy'
+  | 'architecture'
+  | 'multi-agent'
+  | 'verification'
+  | 'skills'
+  | 'playbooks'
+  | 'principles'
+  | 'models'
+  | 'practice'
+
+export type SkillCategory =
+  | 'entry'
+  | 'understand'
+  | 'design'
+  | 'verify'
+  | 'writing'
+  | 'meta'
+  | 'principle'
+
+export interface SkillItem {
+  id: string
+  zhName: string
+  category: SkillCategory
+  dmi: boolean
+  words: number
+  extras: string[]
+  oneLiner: string
+  deepInsight: string
+  examplePrompt: string
+  keyMechanism: string
+  isNewInV1550?: boolean
+  githubPath: string
+}
+
+export type PlaybookGroup =
+  | 'diagnose'
+  | 'build'
+  | 'skill-eval'
+  | 'ship'
+  | 'autonomous'
+  | 'session'
+
+export interface PlaybookItem {
+  id: string
+  zhTitle: string
+  group: PlaybookGroup
+  words: number
+  triggerScenario: string
+  steps: string[]
+  skillsInvoked: string[]
+  evidenceRequired: string
+  sampleKeywords: string[]
+  githubPath: string
+}
+
+export type PrinciplePillar = 'core' | 'architecture' | 'verification' | 'delegation' | 'meta'
+
+export interface PrincipleItem {
+  id: string
+  skillId: string
+  enTitle: string
+  zhTitle: string
+  pillar: PrinciplePillar
+  whenToApply: string
+  coreRule: string
+  antiPattern: string
+  goodPractice: string
+}
+
+export type BudgetTier = 'large' | 'medium' | 'small'
+
+export interface ModelRoleSpec {
+  id: string
+  role: string
+  zhRole: string
+  category: 'execution' | 'panel' | 'judge' | 'fanout'
+  defaultModels: string[]
+  purpose: string
+  whyThisFamily: string
+}

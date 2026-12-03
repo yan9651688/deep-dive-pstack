@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    /* Modernize React Dashboard 精准色板体系 */
+    --m-primary: #5D87FF;
+    --m-primary-light: #ECF2FF;
+    --m-primary-dark: #4570EA;
+    --m-secondary: #49BEFF;
+    --m-secondary-light: #E8F7FF;
+    --m-success: #13DEB9;
+    --m-success-light: #E6FFFA;
+    --m-success-dark: #02B3A9;
+    --m-warning: #FFAE1F;
+    --m-warning-light: #FEF5E5;
+    --m-error: #FA896B;
+    --m-error-light: #FDEDE8;
+    --m-purple: #7C5CFC;
+    --m-purple-light: #F3F0FF;
+    --m-text-primary: #2A3547;
+    --m-text-secondary: #5A6A85;
+    --m-border: #EAEFF4;
+    --m-surface: #FFFFFF;
+    --m-bg: #F8FAFC;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: smooth;
+    color: var(--m-text-primary);
+    background-color: var(--m-bg);
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+}
+
+/* Modernize 标志性柔和弥散卡片阴影（无生硬粗框） */
+.modernize-card {
+  background-color: #FFFFFF;
+  border-radius: 12px;
+  box-shadow:
+    rgba(145, 158, 171, 0.22) 0px 0px 2px 0px,
+    rgba(145, 158, 171, 0.1) 0px 12px 24px -4px;
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.modernize-card-hover:hover {
+  box-shadow:
+    rgba(93, 135, 255, 0.24) 0px 0px 2px 0px,
+    rgba(93, 135, 255, 0.14) 0px 16px 32px -6px;
+  transform: translateY(-2px);
+}
+
+/* 侧边栏柔和精细滚动条 */
+.sidebar-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: #DFE5EF;
+  border-radius: 999px;
+}
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1;
+}
+
+/* SVG 流动虚线动画（用于架构图信号流） */
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-dash-flow {
+  animation: dash-flow 1.4s linear infinite;
+}
+
+/* 优雅渐入 */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.3s ease-out both;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
