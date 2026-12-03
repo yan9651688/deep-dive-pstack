@@ -28,10 +28,14 @@ import {
   PROJECT_REPO_URL,
   REFERENCE_REPORT_URL,
 } from '../../data/pstackData'
+import { OnboardingBanner } from '../layout/OnboardingBanner'
 
 interface OverviewDashboardProps {
   onNavigate: (id: SectionId) => void
   onOpenWeChat: () => void
+  showOnboardingBanner: boolean
+  quickstartCompletedCount: number
+  onDismissOnboarding: () => void
 }
 
 const PRIORITY_BADGE_MAP = {
@@ -102,7 +106,13 @@ const QUICK_CMDS = [
 /**
  * 首页总览仪表盘 — 精准对齐 Modernize React Free Dashboard 的 8/4 + 4/8 + 4-Card 空间节奏
  */
-export function OverviewDashboard({ onNavigate, onOpenWeChat }: OverviewDashboardProps) {
+export function OverviewDashboard({
+  onNavigate,
+  onOpenWeChat,
+  showOnboardingBanner,
+  quickstartCompletedCount,
+  onDismissOnboarding,
+}: OverviewDashboardProps) {
   const [cmdTab, setCmdTab] = useState<'install' | 'setup' | 'mode'>('install')
   const [copied, setCopied] = useState(false)
   const activeCmd = QUICK_CMDS.find((c) => c.key === cmdTab)!
@@ -115,6 +125,15 @@ export function OverviewDashboard({ onNavigate, onOpenWeChat }: OverviewDashboar
 
   return (
     <div className="space-y-6 animate-fade-up">
+      {/* 首次访问非阻断式新手 5 分钟引导条 */}
+      {showOnboardingBanner && (
+        <OnboardingBanner
+          completedCount={quickstartCompletedCount}
+          totalSteps={5}
+          onStartQuickstart={() => onNavigate('quickstart')}
+          onDismiss={onDismissOnboarding}
+        />
+      )}
       {/* 顶部精炼欢迎条（融合 inside-pstack-zh 核心名言 + 快速命令体验，保持 Modernize 极简清爽气质） */}
       <div className="modernize-card p-6 bg-gradient-to-r from-[#ECF2FF] via-[#F6F9FF] to-[#E8F7FF] border border-[#5D87FF]/15">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">

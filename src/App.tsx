@@ -5,6 +5,7 @@ import { TopHeader } from './components/layout/TopHeader'
 import { GlobalSearchModal } from './components/layout/GlobalSearchModal'
 import { WeChatModal } from './components/layout/WeChatModal'
 import { OverviewDashboard } from './components/views/OverviewDashboard'
+import { QuickstartView } from './components/views/QuickstartView'
 import { PhilosophyView } from './components/views/PhilosophyView'
 import { ArchitectureView } from './components/views/ArchitectureView'
 import { MultiAgentView } from './components/views/MultiAgentView'
@@ -25,6 +26,7 @@ import {
 
 const VALID_SECTIONS: SectionId[] = [
   'overview',
+  'quickstart',
   'philosophy',
   'architecture',
   'multi-agent',
@@ -35,6 +37,29 @@ const VALID_SECTIONS: SectionId[] = [
   'models',
   'practice',
 ]
+
+const STORAGE_STEPS_KEY = 'deep-dive-pstack:quickstart-steps'
+const STORAGE_BANNER_KEY = 'deep-dive-pstack:onboarding-dismissed'
+
+function readCompletedSteps(): number[] {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_STEPS_KEY)
+    if (!raw) return []
+    const parsed = JSON.parse(raw)
+    if (!Array.isArray(parsed)) return []
+    return parsed.filter((n): n is number => typeof n === 'number' && n >= 1 && n <= 5)
+  } catch {
+    return []
+  }
+}
+
+function readBannerDismissed(): boolean {
+  try {
+    return window.localStorage.getItem(STORAGE_BANNER_KEY) === '1'
+  } catch {
+    return false
+  }
+}
 
 function getInitialSection(): SectionId {
   const hash = window.location.hash.replace('#', '') as SectionId
@@ -51,6 +76,47 @@ export default function App() {
   const [searchOpen, setSearchOpen] = useState(false)
   const [weChatOpen, setWeChatOpen] = useState(false)
   const [highlightedItem, setHighlightedItem] = useState<string | undefined>(undefined)
+  const [completedSteps, setCompletedSteps] = useState<number[]>(readCompletedSteps)
+  const [bannerDismissed, setBannerDismissed] = useState<boolean>(readBannerDismissed)
+
+  const handleToggleStepComplete = (step: number, forceComplete?: boolean) => {
+    setCompletedSteps((prev) => {
+      const exists = prev.includes(step)
+      const next = forceComplete
+        ? exists
+          ? prev
+          : [...prev, step].sort((a, b) => a - b)
+        : exists
+          ? prev.filter((x) => x !== step)
+          : [...prev, step].sort((a, b) => a - b)
+      try {
+        window.localStorage.setItem(STORAGE_STEPS_KEY, JSON.stringify(next))
+      } catch {
+        // 忽略隐私模式写入限制
+      }
+      return next
+    })
+  }
+
+  const handleResetQuickstart = () => {
+    setCompletedSteps([])
+    setBannerDismissed(false)
+    try {
+      window.localStorage.removeItem(STORAGE_STEPS_KEY)
+      window.localStorage.removeItem(STORAGE_BANNER_KEY)
+    } catch {
+      // 忽略隐私模式写入限制
+    }
+  }
+
+  const handleDismissBanner = () => {
+    setBannerDismissed(true)
+    try {
+      window.localStorage.setItem(STORAGE_BANNER_KEY, '1')
+    } catch {
+      // 忽略隐私模式写入限制
+    }
+  }
 
   // 同步 Hash 路由与浏览器前进后退
   useEffect(() => {
@@ -88,6 +154,7 @@ export default function App() {
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         onOpenWeChat={() => setWeChatOpen(true)}
+        quickstartCompletedCount={completedSteps.length}
       />
 
       {/* 右侧主区域（桌面端留出 270px 左侧栏宽度） */}
@@ -104,6 +171,17 @@ export default function App() {
             <OverviewDashboard
               onNavigate={handleNavigate}
               onOpenWeChat={() => setWeChatOpen(true)}
+              showOnboardingBanner={!bannerDismissed && completedSteps.length < 5}
+              quickstartCompletedCount={completedSteps.length}
+              onDismissOnboarding={handleDismissBanner}
+            />
+          )}
+          {activeSection === 'quickstart' && (
+            <QuickstartView
+              completedSteps={completedSteps}
+              onToggleStepComplete={handleToggleStepComplete}
+              onResetProgress={handleResetQuickstart}
+              onNavigate={handleNavigate}
             />
           )}
           {activeSection === 'philosophy' && <PhilosophyView />}

@@ -19,7 +19,7 @@
 | 可执行脚本代码量 | 约 7,000 行 | 22,236 行（含 18,185 行 `statechart` TLA+ 与 Lean 4 管线、3,810 行 `watch-pr`） |
 | 默认模型路由 | Grok 4.7 与 Opus 5.5 | `# defaults: 3`：Opus 5.5 `-fast` 主力，Fable 5.2 / Opus 5.5 / Gemini 4 Neon 三族评审 |
 | 验证方式 | 真机实测 (`verify-<app>`) | 双轨验证：实机行为验证与 TLA+ / Lean 4 形式化模型检验 |
-| 交互能力 | 静态长文、技能与流程索引 | 10 个视图、6 张交互式 SVG 图表、Playbook 路由模拟器、三档预算配置器与 `Cmd+K` 全局检索 |
+| 交互能力 | 静态长文、技能与流程索引 | 11 个视图（含新手 5 分钟交互实战）、6 张交互式 SVG 图表、Playbook 路由模拟器、三档预算配置器与 `Cmd+K` 全局检索 |
 
 <details>
 <summary>展开更多线上实拍图：五层架构图与三模型预算配置器</summary>
@@ -46,11 +46,12 @@ flowchart TD
 
 ## 交互模块地图
 
-页面分为 10 个路由视图（位于 `src/components/views/`）与 6 张自定义 SVG 图表（位于 `src/components/diagrams/`）。
+页面分为 11 个路由视图（位于 `src/components/views/`）与 6 张自定义 SVG 图表（位于 `src/components/diagrams/`）。
 
 | 路由锚点 | 视图文件 | 解决的问题 |
 | :--- | :--- | :--- |
-| `#overview` | `OverviewDashboard.tsx` | 展示 7 大能力域分布柱状图、58/59 上下文保护率环形图、脚本增长曲线、演进时间线与模型路由表 |
+| `#overview` | `OverviewDashboard.tsx` | 展示首次访问新手引导条、7 大能力域分布柱状图、58/59 上下文保护率环形图、脚本增长曲线、演进时间线与模型路由表 |
+| `#quickstart` | `QuickstartView.tsx` | 通过 1 个真实 CSV 导出丢行故障案例，分 5 步完成三端安装、5 要素 Prompt 拼装、后台 4 帧仿真回放与 4 句救场口令演练（进度持久化至 `localStorage`） |
 | `#philosophy` | `PhilosophyView.tsx` | 拆解 6 条核心机制、`v0.15.25` 与 `v0.15.50` 版本差异表、`SKILL.md` 文件结构解剖 |
 | `#architecture` | `ArchitectureView.tsx` | 提供可点击的五层架构图、上下文经济学对比图与 5 阶段 PR 门禁流水线 |
 | `#multi-agent` | `MultiAgentView.tsx` | 动态切换 `architect`、`arena`、`swarm`、`interrogate` 拓扑图，说明 `worker.md` 注入协议与 6 种协同模式 |
@@ -113,12 +114,12 @@ deep-dive-pstack/
 ├── public/wechat-qr.jpg           # 作者微信交流二维码
 └── src/
     ├── App.tsx                    # 主布局壳、Hash 路由与全局搜索/弹窗状态
-    ├── data/                      # 4 个一手数据模块 (skills / playbooks / models / pstack)
+    ├── data/                      # 5 个一手数据模块 (skills / playbooks / models / pstack / quickstart)
     └── components/
         ├── charts/                # 柱状图、环形图、面积迷你图与时间线
         ├── diagrams/              # 6 张定制交互式 SVG 架构与理解图
-        ├── layout/                # 270px 侧栏、70px 顶栏、全局搜索与微信弹窗
-        └── views/                 # 10 个核心学习视图
+        ├── layout/                # 270px 侧栏、70px 顶栏、新手引导条、全局搜索与微信弹窗
+        └── views/                 # 11 个核心学习视图
 ```
 
 ## 致谢与作者

@@ -10,6 +10,7 @@ import {
   LayoutDashboard,
   MessageCircle,
   Network,
+  Rocket,
   ShieldCheck,
   Sparkles,
   Terminal,
@@ -42,6 +43,7 @@ const NAV_GROUPS: NavGroup[] = [
     title: 'OVERVIEW 总览',
     items: [
       { id: 'overview', label: '学习仪表盘', icon: LayoutDashboard },
+      { id: 'quickstart', label: '新手 5 分钟上手', icon: Rocket, badge: '0/5', badgeTone: 'success' },
       { id: 'philosophy', label: '核心哲学与演进', icon: Sparkles, badge: 'v0.15.50', badgeTone: 'purple' },
     ],
   },
@@ -83,6 +85,7 @@ interface SidebarProps {
   mobileOpen: boolean
   onCloseMobile: () => void
   onOpenWeChat: () => void
+  quickstartCompletedCount: number
 }
 
 /**
@@ -94,6 +97,7 @@ export function Sidebar({
   mobileOpen,
   onCloseMobile,
   onOpenWeChat,
+  quickstartCompletedCount,
 }: SidebarProps) {
   const navContent = (
     <div className="flex flex-col h-full bg-white border-r border-[#EAEFF4]">
@@ -167,13 +171,17 @@ export function Sidebar({
 
                       {item.badge && (
                         <span
-                          className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full shrink-0 ${
+                          className={`text-[10.5px] font-semibold px-2 py-0.5 rounded-full shrink-0 tabular-nums ${
                             isActive
                               ? 'bg-white/20 text-white'
                               : BADGE_STYLES[item.badgeTone ?? 'primary']
                           }`}
                         >
-                          {item.badge}
+                          {item.id === 'quickstart'
+                            ? quickstartCompletedCount >= 5
+                              ? '✓ 5/5'
+                              : `${quickstartCompletedCount}/5`
+                            : item.badge}
                         </span>
                       )}
                     </button>

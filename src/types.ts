@@ -4,6 +4,7 @@
 
 export type SectionId =
   | 'overview'
+  | 'quickstart'
   | 'philosophy'
   | 'architecture'
   | 'multi-agent'
