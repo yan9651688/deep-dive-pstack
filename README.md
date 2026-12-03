@@ -21,7 +21,9 @@
 | 本站学习体验 | 静态文档阅读 | 11 个交互视图（含新手 5 分钟实战）、6 张交互式 SVG 图表、Playbook 路由模拟器、三档预算配置器与 `Cmd+K` 全局检索 |
 
 <details>
-<summary>展开更多线上实拍图：五层架构图与三模型预算配置器</summary>
+<summary>展开更多线上实拍图：新手 5 分钟上手、五层架构图与三模型预算配置器</summary>
+
+![新手 5 分钟上手互动拼装器](docs/assets/quickstart-guide.png)
 
 ![五层认知调度架构图](docs/assets/five-layer-architecture.png)
 
