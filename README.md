@@ -51,8 +51,8 @@ flowchart TD
 
 | 路由锚点 | 视图文件 | 解决的问题 |
 | :--- | :--- | :--- |
-| `#overview` | `OverviewDashboard.tsx` | 展示首次访问新手引导条、7 大能力域分布柱状图、58/59 上下文保护率环形图、脚本增长曲线、演进时间线与模型路由表 |
-| `#quickstart` | `QuickstartView.tsx` | 通过 1 个真实 CSV 导出丢行故障案例，分 5 步完成三端安装、5 要素 Prompt 拼装、后台 4 帧仿真回放与 4 句救场口令演练（进度持久化至 `localStorage`） |
+| `#overview` | `OverviewDashboard.tsx` | 首页降噪总览：顶部新手引导条、Google Antigravity 与 Codex CLI 等权重实操入口、4 张手绘涂鸦速懂图与人话版核心数据图表 |
+| `#quickstart` | `QuickstartView.tsx` | 双 Harness（Google Antigravity 与 Codex CLI）等权重 5 步真机实操：安装接入、真实 150% 完成率 Bug 复现、5 要素人话指令、普通 AI vs pstack 对比与实拍修前修后对照 |
 | `#philosophy` | `PhilosophyView.tsx` | 拆解 6 条核心机制、`v0.15.25` 与 `v0.15.50` 版本差异表、`SKILL.md` 文件结构解剖 |
 | `#architecture` | `ArchitectureView.tsx` | 提供可点击的五层架构图、上下文经济学对比图与 5 阶段 PR 门禁流水线 |
 | `#multi-agent` | `MultiAgentView.tsx` | 动态切换 `architect`、`arena`、`swarm`、`interrogate` 拓扑图，说明 `worker.md` 注入协议与 6 种协同模式 |

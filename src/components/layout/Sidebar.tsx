@@ -42,8 +42,8 @@ const NAV_GROUPS: NavGroup[] = [
   {
     title: 'OVERVIEW 总览',
     items: [
-      { id: 'overview', label: '学习仪表盘', icon: LayoutDashboard },
-      { id: 'quickstart', label: '新手 5 分钟上手', icon: Rocket, badge: '0/5', badgeTone: 'success' },
+      { id: 'overview', label: '首页总览', icon: LayoutDashboard },
+      { id: 'quickstart', label: '新手 5 分钟实操', icon: Rocket, badge: '0/5', badgeTone: 'success' },
       { id: 'philosophy', label: '核心哲学与演进', icon: Sparkles, badge: 'v0.15.50', badgeTone: 'purple' },
     ],
   },

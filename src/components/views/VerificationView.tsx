@@ -1,5 +1,6 @@
 import { DefenseLadderDiagram } from '../diagrams/DefenseLadderDiagram'
 import { DualTrackVerification } from '../diagrams/DualTrackVerification'
+import { PlainEnglishIntro } from '../layout/PlainEnglishIntro'
 import { SCRIPT_ASSETS } from '../../data/pstackData'
 import { Code2 } from 'lucide-react'
 
@@ -11,14 +12,25 @@ const BADGE_STYLE_MAP = {
   warning: 'bg-[#FEF5E5] text-[#D98200]',
 }
 
+interface VerificationViewProps {
+  onGoQuickstart?: () => void
+}
+
 /**
  * 双轨验证与结构化防御专题页
  */
-export function VerificationView() {
+export function VerificationView({ onGoQuickstart }: VerificationViewProps) {
   const totalLines = SCRIPT_ASSETS.reduce((acc, s) => acc + s.lines, 0)
 
   return (
     <div className="space-y-6 animate-fade-up">
+      <PlainEnglishIntro
+        image="./images/doodle-proof.jpg"
+        badge="30 秒大白话导读"
+        headline="别听 AI 嘴上说“改好了”，让它拿出修前修后的真凭实据"
+        plainText="普通页面和接口靠真机脚本跑一遍验收；最容易出大事故的并发、锁和状态机，则用程序做数学穷举检查。同类错误出现第二次时，直接写成编译器或检查脚本，不靠口头提醒。"
+        onGoQuickstart={onGoQuickstart}
+      />
       <DualTrackVerification />
       <DefenseLadderDiagram />
 

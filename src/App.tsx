@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import type { SectionId } from './types'
+import type { HarnessId } from './data/quickstartData'
 import { Sidebar } from './components/layout/Sidebar'
 import { TopHeader } from './components/layout/TopHeader'
 import { GlobalSearchModal } from './components/layout/GlobalSearchModal'
@@ -78,6 +79,12 @@ export default function App() {
   const [highlightedItem, setHighlightedItem] = useState<string | undefined>(undefined)
   const [completedSteps, setCompletedSteps] = useState<number[]>(readCompletedSteps)
   const [bannerDismissed, setBannerDismissed] = useState<boolean>(readBannerDismissed)
+  const [selectedHarness, setSelectedHarness] = useState<HarnessId>('antigravity')
+
+  const handleStartHarnessLab = (harness: HarnessId) => {
+    setSelectedHarness(harness)
+    handleNavigate('quickstart')
+  }
 
   const handleToggleStepComplete = (step: number, forceComplete?: boolean) => {
     setCompletedSteps((prev) => {
@@ -170,6 +177,7 @@ export default function App() {
           {activeSection === 'overview' && (
             <OverviewDashboard
               onNavigate={handleNavigate}
+              onStartHarnessLab={handleStartHarnessLab}
               onOpenWeChat={() => setWeChatOpen(true)}
               showOnboardingBanner={!bannerDismissed && completedSteps.length < 5}
               quickstartCompletedCount={completedSteps.length}
@@ -179,19 +187,33 @@ export default function App() {
           {activeSection === 'quickstart' && (
             <QuickstartView
               completedSteps={completedSteps}
+              initialHarness={selectedHarness}
               onToggleStepComplete={handleToggleStepComplete}
               onResetProgress={handleResetQuickstart}
               onNavigate={handleNavigate}
             />
           )}
           {activeSection === 'philosophy' && <PhilosophyView />}
-          {activeSection === 'architecture' && <ArchitectureView />}
-          {activeSection === 'multi-agent' && <MultiAgentView />}
-          {activeSection === 'verification' && <VerificationView />}
+          {activeSection === 'architecture' && (
+            <ArchitectureView onGoQuickstart={() => handleNavigate('quickstart')} />
+          )}
+          {activeSection === 'multi-agent' && (
+            <MultiAgentView onGoQuickstart={() => handleNavigate('quickstart')} />
+          )}
+          {activeSection === 'verification' && (
+            <VerificationView onGoQuickstart={() => handleNavigate('quickstart')} />
+          )}
           {activeSection === 'skills' && <SkillsExplorerView initialSkillId={highlightedItem} />}
-          {activeSection === 'playbooks' && <PlaybooksView initialPlaybookId={highlightedItem} />}
+          {activeSection === 'playbooks' && (
+            <PlaybooksView
+              initialPlaybookId={highlightedItem}
+              onGoQuickstart={() => handleNavigate('quickstart')}
+            />
+          )}
           {activeSection === 'principles' && <PrinciplesView />}
-          {activeSection === 'models' && <ModelsBudgetView />}
+          {activeSection === 'models' && (
+            <ModelsBudgetView onGoQuickstart={() => handleNavigate('quickstart')} />
+          )}
           {activeSection === 'practice' && <PracticeGuideView />}
         </main>
 

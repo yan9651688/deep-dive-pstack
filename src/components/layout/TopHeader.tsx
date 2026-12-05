@@ -5,12 +5,12 @@ import { AUTHOR_GITHUB_HANDLE, AUTHOR_GITHUB_URL } from '../../data/pstackData'
 
 const SECTION_TITLES: Record<SectionId, { title: string; subtitle: string }> = {
   overview: {
-    title: '学习仪表盘',
-    subtitle: '“想走得快，先挖得深” — pstack v0.15.50 架构全景一屏总览',
+    title: '首页总览',
+    subtitle: '30 秒用涂鸦图看懂 pstack，选 Antigravity 或 Codex 5 分钟跑通真实案例',
   },
   quickstart: {
-    title: '新手 5 分钟上手',
-    subtitle: '用 1 个真实故障案例，分步亲手跑通安装、写 Prompt、看回放与救场闭环',
+    title: '新手 5 分钟实操',
+    subtitle: 'Google Antigravity × Codex CLI 等权重真机实操：从安装、复现 150% Bug 到根治验真',
   },
   philosophy: {
     title: '核心哲学与版本演进',

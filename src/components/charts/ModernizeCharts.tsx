@@ -43,12 +43,12 @@ export function DomainOverviewBarChart() {
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
         <div>
           <h3 className="text-[18px] font-semibold text-[#2A3547] tracking-tight">
-            pstack 架构规模与模块分布
+            pstack 的 59 个工具都用来干嘛？
           </h3>
           <p className="text-[13px] text-[#5A6A85] mt-0.5">
             {mode === 'domains'
-              ? '对比 7 大能力域的技能体量与工程复杂度密度（悬停柱体查看详情）'
-              : 'Top 7 最复杂 Playbook 流程词数与联动技能深度对比'}
+              ? '按 7 大日常研发环节分布，鼠标放柱子上看人话说明'
+              : '最常用的 7 套复杂施工流程，对比步骤数与联动工具'}
           </p>
         </div>
 
@@ -212,7 +212,7 @@ export function ContextPurityDonutCard() {
     <div className="modernize-card p-5 flex items-center justify-between gap-3">
       <div className="space-y-2 min-w-0">
         <h3 className="text-[15.5px] font-semibold text-[#2A3547] whitespace-nowrap">
-          上下文零污染保护
+          平时盖着工具箱（不占脑容量）
         </h3>
         <div className="text-[28px] font-bold text-[#2A3547] tracking-tight tabular-nums leading-none">
           58 <span className="text-[15px] font-medium text-[#7C8FAC]">/ 59</span>
@@ -222,7 +222,7 @@ export function ContextPurityDonutCard() {
             <ArrowUpRight className="w-3.5 h-3.5" />
           </span>
           <span className="text-[12.5px] font-semibold text-[#2A3547] tabular-nums">98.3%</span>
-          <span className="text-[12px] text-[#5A6A85]">禁用自动触发</span>
+          <span className="text-[12px] text-[#5A6A85]">按需掏出，平时静默</span>
         </div>
         <div className="flex items-center gap-3 pt-0.5 text-[11.5px] text-[#5A6A85] whitespace-nowrap">
           <span className="inline-flex items-center gap-1.5">
@@ -274,7 +274,7 @@ export function CodeGrowthSparklineCard() {
       <div className="p-5 pb-3 flex items-start justify-between gap-2">
         <div className="space-y-2 min-w-0">
           <h3 className="text-[15.5px] font-semibold text-[#2A3547] whitespace-nowrap">
-            确定性代码门禁规模
+            把规矩写成硬代码（不靠自觉）
           </h3>
           <div className="text-[26px] font-bold text-[#2A3547] tracking-tight tabular-nums leading-none whitespace-nowrap">
             22,236 <span className="text-[12.5px] font-medium text-[#7C8FAC]">行脚本</span>
@@ -284,7 +284,7 @@ export function CodeGrowthSparklineCard() {
               <ArrowUpRight className="w-3.5 h-3.5" />
             </span>
             <span className="text-[12.5px] font-semibold text-[#2A3547] tabular-nums">+217%</span>
-            <span className="text-[12px] text-[#5A6A85]">较 v0.15.25 (~7k)</span>
+            <span className="text-[12px] text-[#5A6A85]">靠程序验真，不靠猜</span>
           </div>
         </div>
 

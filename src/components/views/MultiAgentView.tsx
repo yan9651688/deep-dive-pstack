@@ -1,4 +1,5 @@
 import { MultiAgentTopology } from '../diagrams/MultiAgentTopology'
+import { PlainEnglishIntro } from '../layout/PlainEnglishIntro'
 import { AlertTriangle, Cpu, ShieldAlert, Terminal } from 'lucide-react'
 
 const COORDINATION_PATTERNS = [
@@ -46,12 +47,23 @@ const COORDINATION_PATTERNS = [
   },
 ]
 
+interface MultiAgentViewProps {
+  onGoQuickstart?: () => void
+}
+
 /**
  * 多代理协同拓扑专题页
  */
-export function MultiAgentView() {
+export function MultiAgentView({ onGoQuickstart }: MultiAgentViewProps) {
   return (
     <div className="space-y-6 animate-fade-up">
+      <PlainEnglishIntro
+        image="./images/doodle-reviewers.jpg"
+        badge="30 秒大白话导读"
+        headline="什么时候该让一个 AI 干，什么时候该叫一群 AI 一起上？"
+        plainText="pstack 不搞无脑堆代理，而是分清 4 种分工：大改前先画草图（architect）、拿不准就三家盲赛取长补短（arena）、活太多就拆片并行（swarm）、怕留坑就请三个大师拿着放大镜挑刺（interrogate）。"
+        onGoQuickstart={onGoQuickstart}
+      />
       <MultiAgentTopology />
 
       {/* worker.md 跨代理指令透传协议深解 */}

@@ -1,4 +1,5 @@
 import { DEEP_INSIGHTS, VERSION_DIFF_ROWS } from '../../data/pstackData'
+import { EvolutionTimelineCard } from '../charts/ModernizeCharts'
 import { FileCode2, FolderTree, Sparkles } from 'lucide-react'
 
 /**
@@ -148,6 +149,8 @@ disable-model-invocation: true    # ① 关键开关：零污染静默
           </pre>
         </div>
       </div>
+      {/* 演进时间线（从首页移至哲学与演进专题页，保持首页轻盈降噪） */}
+      <EvolutionTimelineCard />
     </div>
   )
 }

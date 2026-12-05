@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Check, Copy, Cpu, ShieldCheck } from 'lucide-react'
 import type { BudgetTier } from '../../types'
 import { generateModelsMdc, MODEL_ROLES, resolveModelForBudget } from '../../data/modelsData'
+import { PlainEnglishIntro } from '../layout/PlainEnglishIntro'
 
 const TIER_META: {
   tier: BudgetTier
@@ -65,10 +66,14 @@ const FAMILY_PILLS = [
   },
 ]
 
+interface ModelsBudgetViewProps {
+  onGoQuickstart?: () => void
+}
+
 /**
  * 三模型调度与交互式预算配置器（100% 复现 setup-pstack Step 3(b) & Step 5 逻辑）
  */
-export function ModelsBudgetView() {
+export function ModelsBudgetView({ onGoQuickstart }: ModelsBudgetViewProps) {
   const [tier, setTier] = useState<BudgetTier>('large')
   const [copied, setCopied] = useState(false)
 
@@ -82,6 +87,13 @@ export function ModelsBudgetView() {
 
   return (
     <div className="space-y-6 animate-fade-up">
+      <PlainEnglishIntro
+        image="./images/doodle-reviewers.jpg"
+        badge="30 秒大白话导读"
+        headline="平时主力干活快准稳，重要决策叫三家不同模型互相挑刺"
+        plainText="不想烧太多额度？直接点下面三档预算里的 Medium（均衡）或 Small（省钱），系统会自动把 9 个角色全部降档，并生成可直接复制使用的规则文件。"
+        onGoQuickstart={onGoQuickstart}
+      />
       {/* 三大模型家族职责分工 */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         {FAMILY_PILLS.map((f) => (

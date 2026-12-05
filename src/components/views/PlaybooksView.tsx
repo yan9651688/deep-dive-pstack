@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useState } from 'react'
 import { ExternalLink, GitBranch, Play, Sparkles, Wand2 } from 'lucide-react'
 import { PLAYBOOKS, PLAYBOOK_GROUP_LABELS } from '../../data/playbooksData'
+import { PlainEnglishIntro } from '../layout/PlainEnglishIntro'
 import type { PlaybookGroup } from '../../types'
 
 interface PlaybooksViewProps {
   initialPlaybookId?: string
+  onGoQuickstart?: () => void
 }
 
 const PRESET_SCENARIOS = [
@@ -19,7 +21,7 @@ const PRESET_SCENARIOS = [
 /**
  * 22 套 Playbook 引擎 + 交互式场景路由模拟器
  */
-export function PlaybooksView({ initialPlaybookId }: PlaybooksViewProps) {
+export function PlaybooksView({ initialPlaybookId, onGoQuickstart }: PlaybooksViewProps) {
   const [groupFilter, setGroupFilter] = useState<'all' | PlaybookGroup>('all')
   const [selectedId, setSelectedId] = useState<string>(initialPlaybookId || 'bug-fix')
   const [simInput, setSimInput] = useState('')
@@ -66,6 +68,13 @@ export function PlaybooksView({ initialPlaybookId }: PlaybooksViewProps) {
 
   return (
     <div className="space-y-6 animate-fade-up">
+      <PlainEnglishIntro
+        image="./images/doodle-dispatcher.jpg"
+        badge="30 秒大白话导读"
+        headline="你不用背 22 套流程名字，只管说清要干嘛，总管自己选路线"
+        plainText="Playbook 就是 22 份现成的标准施工单（修 Bug 单、做新功能单、通宵合并单……）。在下面随便打一句你的真实需求，立刻就能看到总管会按哪一套流程带你走。"
+        onGoQuickstart={onGoQuickstart}
+      />
       {/* 交互式 Playbook 路由模拟器 */}
       <div className="modernize-card p-6 bg-gradient-to-r from-[#ECF2FF]/75 via-white to-[#E6FFFA]/60 border border-[#5D87FF]/20">
         <div className="flex items-center gap-2 text-[#5D87FF] text-[12px] font-bold uppercase tracking-wider">
